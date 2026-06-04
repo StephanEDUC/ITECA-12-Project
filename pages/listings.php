@@ -325,7 +325,7 @@ switch ($function) {
           url: 'index.php?screen=listings',
           type: 'POST',
           data: form_data,
-          data_type: 'json',
+          dataType: 'json',
           processData: false,
           contentType: false,
           success: function(response) {
@@ -352,7 +352,7 @@ switch ($function) {
           url: 'index.php?screen=listings',
           type: 'POST',
           data: form_data,
-          data_type: 'json',
+          dataType: 'json',
           processData: false,
           contentType: false,
           success: function(response) {

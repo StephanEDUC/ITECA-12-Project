@@ -18,7 +18,7 @@ switch ($function) {
 
     $where ='
             WHERE
-              1 = 1
+              p.stock_quantity > 0
             ';
 
     $params = [];

@@ -30,11 +30,16 @@ if (!array_key_exists($route_key, $routes)) {
 $route = $routes[$route_key];
 
 $page_title = $route['title'] ?? 'Admin';
-$view_path = __DIR__ . '/' . $route['view'];
+$view_path = __DIR__ . '/' . ($route['view'] ?? '');
 
-if (!file_exists($view_path)) {
+if ($view_path === __DIR__ . '/' || !file_exists($view_path)) {
   http_response_code(404);
   echo "Admin page not found.";
+  exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['function'])) {
+  include $view_path;
   exit;
 }
 ?>
@@ -45,18 +50,24 @@ if (!file_exists($view_path)) {
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><?= htmlspecialchars($page_title, ENT_QUOTES, 'UTF-8') ?></title>
+  <title><?=htmlspecialchars($page_title, ENT_QUOTES, 'UTF-8')?></title>
   <link rel="stylesheet" href="../assets/css/style.css?v=2">
 </head>
 <body>
 
-<?php include __DIR__ . '/includes/nav.php'; ?>
+<?php
+include __DIR__ . '/includes/nav.php';
+?>
 
 <main class="admin_main">
-  <?php include $view_path; ?>
+  <?php
+  include $view_path;
+  ?>
 </main>
 
-<?php include __DIR__ . '/includes/footer.php'; ?>
+<?php
+include __DIR__ . '/includes/footer.php';
+?>
 
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 <script src="../assets/js/script.js"></script>

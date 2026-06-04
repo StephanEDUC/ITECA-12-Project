@@ -1,7 +1,7 @@
 -- source /var/www/ITECA-12-Project/database/schema.sql
 
-CREATE DATABASE IF NOT EXISTS c2c;
-USE c2c;
+-- CREATE DATABASE IF NOT EXISTS c2c;
+-- USE c2c;
 
 SET FOREIGN_KEY_CHECKS = 0;
 
